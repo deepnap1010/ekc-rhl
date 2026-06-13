@@ -1,0 +1,20 @@
+# Render Blueprint — version-controls this service's deploy settings.
+# Docs: https://render.com/docs/blueprint-spec
+#
+# Secrets (MONGO_URI, INGEST_API_KEY) are marked `sync: false`, so Render will
+# prompt for them in the dashboard rather than storing them in this repo.
+services:
+  - type: web
+    name: ekc-rhl
+    runtime: node
+    plan: free # bump to "starter" for always-on (no cold-start data loss)
+    region: oregon
+    branch: main
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: MONGO_URI
+        sync: false # set in dashboard; never commit the real connection string
+      - key: INGEST_API_KEY
+        sync: false # optional — if unset, the ingest endpoint is OPEN (no auth)
